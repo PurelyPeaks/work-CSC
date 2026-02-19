@@ -1,0 +1,67 @@
+/* Castorice Aesthetic Colors */
+:root {
+    --lilac: #d8b4fe;      /* Light Lavender/Pink */
+    --purple: #9333ea;     /* Main Purple */
+    --deep-void: #2e1065;  /* Dark Quantum Purple */
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background-color: #fdf4ff; /* Very faint pinkish-white */
+    color: var(--deep-void);
+}
+
+/* Nav Bar - Floating glass look */
+.site-nav {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 1rem;
+    border-bottom: 2px solid var(--lilac);
+    position: sticky;
+    top: 0;
+}
+
+.site-nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    list-style: none;
+    margin: 0;
+}
+
+.site-nav a {
+    text-decoration: none;
+    color: var(--purple);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Hero Section - Purple to Pink Gradient */
+.intro {
+    height: 50vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* Gradient matching her hair and "Netherwing" */
+    background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+    color: white;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.intro h1 {
+    font-size: 4rem;
+    margin: 0;
+}
+
+/* Footer - Dark Quantum look */
+.site-footer {
+    background-color: var(--deep-void);
+    color: var(--lilac);
+    text-align: center;
+    padding: 2rem;
+    margin-top: 50px;
+}
