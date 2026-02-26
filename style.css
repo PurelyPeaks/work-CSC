@@ -13,7 +13,7 @@ body {
     color: var(--deep-void);
 }
 
-/* Nav Bar - Floating glass look */
+/* Nav Bar - Kept glass look here as it's separate from the cards */
 .site-nav {
     background: rgba(255, 255, 255, 0.8);
     backdrop-filter: blur(10px);
@@ -100,14 +100,13 @@ body {
     color: var(--deep-void);
 }
 
-/* Hero Section - Purple to Pink Gradient */
+/* Hero Section */
 .intro {
     height: 50vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    /* Gradient matching her hair and "Netherwing" */
     background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
     color: white;
     text-shadow: 0 4px 10px rgba(0,0,0,0.3);
@@ -118,7 +117,7 @@ body {
     margin: 0;
 }
 
-/* Footer - Dark Quantum look */
+/* Footer */
 .site-footer {
     background-color: var(--deep-void);
     color: var(--lilac);
@@ -155,7 +154,7 @@ body {
     border: 2px solid var(--lilac);
 }
 
-/* Games Section */
+/* Games Section - FIXED LEECHING */
 .games-section {
     padding: 2rem;
     max-width: 1200px;
@@ -169,14 +168,14 @@ body {
 }
 
 .game-card {
-    background: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(10px);
+    background: var(--white); /* SOLID WHITE */
     padding: 1.5rem;
     border-radius: 10px;
     text-align: center;
     display: flex;
     align-items: center;
     gap: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Soft shadow for depth */
 }
 
 .game-icon {
@@ -209,47 +208,82 @@ body {
 
 .game-card-link:hover {
     transform: scale(1.05);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 8px 16px rgba(147, 51, 234, 0.2); /* Purple-tinted shadow */
 }
 
 .game-card-link:active {
     transform: scale(0.98);
 }
 
-/* Hover background GIFs */
+/* Hover background GIFs - FIXED TRANSPARENCY */
 .hsr-hover:hover .game-card {
     background-image: url('hsr-hover.gif');
-    background-size: contain;
+    background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
-    background-color: transparent;
+    background-color: var(--white);
 }
 
 .genshin-hover:hover .game-card {
     background-image: url('genshin-hover.gif');
-    background-size: contain;
+    background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
-    background-color: transparent;
+    background-color: var(--white);
 }
 
 .roblox-hover:hover .game-card {
     background-image: url('roblox-hover.gif');
-    background-size: contain;
+    background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
-    background-color: transparent;
+    background-color: var(--white);
 }
 
-/* Responsive adjustments */
-@media (max-width: 1300px) {
-    .about-layout {
-        flex-direction: column;
-    }
+/* Favorite Characters - FIXED LEECHING */
+.favorite-characters {
+    margin-top: 2rem;
+}
 
-    .games-grid {
-        grid-template-columns: 1fr;
-    }
+.characters-line {
+    display: flex;
+    justify-content: space-around;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.character-card {
+    background: var(--white); /* SOLID WHITE */
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--lilac);
+    text-align: center;
+    flex: 1;
+    min-width: 200px;
+    transition: transform 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+.character-card:hover {
+    transform: scale(1.05);
+}
+
+.character-card img {
+    width: 100px;
+    height: 100px;
+    border-radius: 10px;
+    border: 2px solid var(--lilac);
+    margin-bottom: 0.5rem;
+}
+
+.character-card h4 {
+    color: var(--purple);
+    margin: 0;
+}
+
+.character-card a {
+    text-decoration: none;
+    color: inherit;
 }
 
 /* Gallery Section */
@@ -273,48 +307,13 @@ body {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* Favorite Characters */
-.favorite-characters {
-    margin-top: 2rem;
-}
+/* Responsive adjustments */
+@media (max-width: 1300px) {
+    .about-layout {
+        flex-direction: column;
+    }
 
-.characters-line {
-    display: flex;
-    justify-content: space-around;
-    gap: 1rem;
-    flex-wrap: wrap;
-}
-
-.character-card {
-    background: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(10px);
-    padding: 1rem;
-    border-radius: 10px;
-    border: 1px solid var(--lilac);
-    text-align: center;
-    flex: 1;
-    min-width: 200px;
-    transition: transform 0.3s ease;
-}
-
-.character-card:hover {
-    transform: scale(1.05);
-}
-
-.character-card img {
-    width: 100px;
-    height: 100px;
-    border-radius: 10px;
-    border: 2px solid var(--lilac);
-    margin-bottom: 0.5rem;
-}
-
-.character-card h4 {
-    color: var(--purple);
-    margin: 0;
-}
-
-.character-card a {
-    text-decoration: none;
-    color: inherit;
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
 }
