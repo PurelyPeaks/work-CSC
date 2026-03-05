@@ -6,6 +6,11 @@
     --white: #ffffff;
 }
 
+/* make sizing predictable so children don't overflow unexpectedly */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 body {
     font-family: 'Segoe UI', sans-serif;
     margin: 0;
@@ -171,11 +176,18 @@ body {
     background: var(--white); /* SOLID WHITE */
     padding: 1.5rem;
     border-radius: 10px;
-    text-align: center;
+    text-align: left;
     display: flex;
-    align-items: center;
+    flex-direction: column;      /* allow card content to grow vertically */
+    align-items: stretch;
     gap: 1rem;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Soft shadow for depth */
+    min-height: 120px;           /* reasonable default so short cards don't collapse */
+    height: 100%;                /* allow card to fill its grid cell / link wrapper */
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06); /* subtle neutral shadow */
+    border: 1px solid rgba(0,0,0,0.06); /* border on card prevents page bg from showing through */
+    background-clip: padding-box;
+    overflow: hidden;            /* keeps children inside rounded corners */
+    position: relative;         /* for absolutely-positioned video */
 }
 
 .game-icon {
@@ -188,6 +200,7 @@ body {
     flex-shrink: 0;
 }
 
+/* (video hover behavior removed) */
 .game-card h3 {
     color: var(--purple);
     margin-top: 0;
@@ -198,12 +211,45 @@ body {
     margin: 0;
 }
 
+/* Center icon and title for game cards */
+.games-grid .game-card {
+    align-items: center; /* center children horizontally */
+    text-align: center;  /* center inline content/text */
+}
+
+.games-grid .game-card .game-icon {
+    margin: 0 auto;     /* ensure icon is centered */
+}
+
+.games-grid .game-card h3 {
+    margin: 0.5rem 0 0.25rem; /* tidy spacing for centered heading */
+}
+
+.games-grid .game-card p {
+    width: 100%;        /* allow description to wrap full-width under icon/title */
+}
+
 .game-card-link {
     text-decoration: none;
     display: block;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     border-radius: 10px;
-    border: 1px solid var(--lilac);
+    /* remove border from the link so the card's border is the visible edge */
+    border: none;
+}
+
+/* Ensure no underlines appear for any link text inside game cards */
+.games-grid .game-card-link,
+.games-grid .game-card-link * {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* explicit: prevent h3 from being underlined on hover/focus */
+.games-grid .game-card-link:hover h3,
+.games-grid .game-card-link:focus h3,
+.games-grid .game-card-link:focus-within h3 {
+    text-decoration: none;
 }
 
 .game-card-link:hover {
@@ -215,30 +261,6 @@ body {
     transform: scale(0.98);
 }
 
-/* Hover background GIFs - FIXED TRANSPARENCY */
-.hsr-hover:hover .game-card {
-    background-image: url('hsr-hover.gif');
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-color: var(--white);
-}
-
-.genshin-hover:hover .game-card {
-    background-image: url('genshin-hover.gif');
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-color: var(--white);
-}
-
-.roblox-hover:hover .game-card {
-    background-image: url('roblox-hover.gif');
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-color: var(--white);
-}
 
 /* Favorite Characters - FIXED LEECHING */
 .favorite-characters {
@@ -296,7 +318,7 @@ body {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 1rem;
-    max-width: 800px;
+    max-width: 80px;
     margin: 0 auto;
 }
 
